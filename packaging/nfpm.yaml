@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Chrono Calc, the classic desktop calculator.
+# Copyright (C) 2026 Rob Vandenberg
+#
+# --- Version ------------------------------------------------------------
+# nfpm.yaml 0.0.1
+#
+# --- Version history ----------------------------------------------------
+# v0.0.1: Initial: Chrono IP Scanner's (0.0.17) for Chrono Calc: its own files; no network or print libraries, no tools
+#
+# The .deb and the .rpm of Chrono Calc, made by build.sh from the program folder the builder image made.
+# Paths are relative to the project folder. The packaging tool writes only the dependencies listed here:
+# what Qt itself needs from a machine, in each system's own names; Qt ships inside the package.
+# The maintainer's contact is PACKAGE_MAINTAINER from the project's private delivery data, read by build.sh.
+name: chrono-calc
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: 1
+section: utils
+priority: optional
+maintainer: ${PACKAGE_MAINTAINER}
+description: |
+  Chrono Calc: the classic desktop calculator.
+vendor: Rob Vandenberg
+homepage: https://github.com/rob-vandenberg/chrono-calc
+license: AGPL-3.0-only
+
+contents:
+  - src: build-release/chrono-calc
+    dst: /opt/chrono-calc
+    type: tree
+  - src: /opt/chrono-calc/chrono-calc
+    dst: /usr/bin/chrono-calc
+    type: symlink
+  - src: packaging/chrono-calc.desktop
+    dst: /usr/share/applications/chrono-calc.desktop
+  - src: packaging/chrono-calc.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/chrono-calc.svg
+  - src: packaging/io.github.rob_vandenberg.chrono_calc.metainfo.xml
+    dst: /usr/share/metainfo/io.github.rob_vandenberg.chrono_calc.metainfo.xml
+  - src: LICENSE
+    dst: /usr/share/doc/chrono-calc/LICENSE
+  - src: third_party/calculator/LICENSE
+    dst: /usr/share/doc/chrono-calc/third_party/calculator/LICENSE
+
+overrides:
+  deb:
+    depends:
+      - libgssapi-krb5-2
+      - libglib2.0-0 | libglib2.0-0t64
+      - libfontconfig1
+      - libfreetype6
+      - libdbus-1-3
+      - libegl1
+      - libopengl0
+      - libgl1
+      - libxkbcommon0
+      - libxkbcommon-x11-0
+      - libx11-6
+      - libx11-xcb1
+      - libxcb1
+      - libxcb-cursor0
+      - libxcb-icccm4
+      - libxcb-image0
+      - libxcb-keysyms1
+      - libxcb-randr0
+      - libxcb-render0
+      - libxcb-render-util0
+      - libxcb-shape0
+      - libxcb-shm0
+      - libxcb-sync1
+      - libxcb-xfixes0
+      - libxcb-xinput0
+      - libxcb-xkb1
+      - libxcb-util1
+      - libwayland-client0
+      - libwayland-cursor0
+      - libwayland-egl1
+      - zlib1g
+  rpm:
+    depends:
+      - libgssapi_krb5.so.2()(64bit)
+      - libglib-2.0.so.0()(64bit)
+      - libgthread-2.0.so.0()(64bit)
+      - libfontconfig.so.1()(64bit)
+      - libfreetype.so.6()(64bit)
+      - libdbus-1.so.3()(64bit)
+      - libEGL.so.1()(64bit)
+      - libOpenGL.so.0()(64bit)
+      - libGL.so.1()(64bit)
+      - libxkbcommon.so.0()(64bit)
+      - libxkbcommon-x11.so.0()(64bit)
+      - libX11.so.6()(64bit)
+      - libX11-xcb.so.1()(64bit)
+      - libxcb.so.1()(64bit)
+      - libxcb-cursor.so.0()(64bit)
+      - libxcb-icccm.so.4()(64bit)
+      - libxcb-image.so.0()(64bit)
+      - libxcb-keysyms.so.1()(64bit)
+      - libxcb-randr.so.0()(64bit)
+      - libxcb-render.so.0()(64bit)
+      - libxcb-render-util.so.0()(64bit)
+      - libxcb-shape.so.0()(64bit)
+      - libxcb-shm.so.0()(64bit)
+      - libxcb-sync.so.1()(64bit)
+      - libxcb-xfixes.so.0()(64bit)
+      - libxcb-xinput.so.0()(64bit)
+      - libxcb-xkb.so.1()(64bit)
+      - libxcb-util.so.1()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libwayland-cursor.so.0()(64bit)
+      - libwayland-egl.so.1()(64bit)
+      - libz.so.1()(64bit)
