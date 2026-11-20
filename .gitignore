@@ -15,3 +15,17 @@ OWNER-RULES.md
 gitpush.sh
 build-release.sh
 
+
+# The workflow scripts (private) and build.sh's work folder
+commit.sh
+push.sh
+build.sh
+release.sh
+build.bat
+release.bat
+build-*/
+
+# The assistant's files and the session notes: private, never on GitHub (the owner)
+AGENTS.md
+DEVLOG.md
+STATUS.md
