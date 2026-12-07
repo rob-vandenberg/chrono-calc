@@ -21,8 +21,8 @@ Results you can trust: the arithmetic is done by a proven open-source calculatio
 ## Installing
 
 1. Go to the [Releases page](https://github.com/rob-vandenberg/chrono-calc/releases) and download the file for your system:
-   1. Ubuntu, Mint, Debian and their family: `chrono-calc_<version>_amd64.deb`
-   2. Fedora, Suse, Red Hat and their family: `chrono-calc_<version>_x86_64.rpm`
+   1. Ubuntu, Mint, Debian and their family: `chrono-calc-<version>-amd64.deb`
+   2. Fedora, Suse, Red Hat and their family: `chrono-calc-<version>-x86_64.rpm`
 2. Open the downloaded file. Your software installer (Discover on KDE, Software on GNOME) opens it; choose **Install**.
 3. **Chrono Calc** now appears in your application menu. Typing "calc" in the menu's search finds it.
 

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.25)
-project(chrono-calc VERSION 1.0.17 LANGUAGES CXX)
+project(chrono-calc VERSION 1.1.18 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.17
+# CMakeLists.txt 1.1.18
 
 # --- Version history ----------------------------------------------------
+# v1.1.18: The package file names with hyphens (chrono-calc-<version>-amd64.deb, -x86_64.rpm)
 # v1.0.17: Brackets in the Standard view (D-029)
 # v1.0.16: The new icon (packaging/chrono-calc.svg, the owner's design)
 # v1.0.15: The first public release (the menu entry Chrono Calc)
@@ -63,7 +64,7 @@ install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DOCDIR})
 install(FILES third_party/calculator/LICENSE DESTINATION ${CMAKE_INSTALL_DOCDIR}/third_party/calculator)
 
 # The .deb and the .rpm (build-release.sh builds them in Debian 12 and AlmaLinux 9, D-009), named
-# chrono-calc_<version>_amd64.deb and chrono-calc_<version>_x86_64.rpm; the libraries they need are found by the
+# chrono-calc-<version>-amd64.deb and chrono-calc-<version>-x86_64.rpm; the libraries they need are found by the
 # packaging tools from the program itself (dpkg-shlibdeps, rpm's automatic requirements)
 set(CPACK_PACKAGE_NAME chrono-calc)
 set(CPACK_PACKAGE_VENDOR "Rob Vandenberg")
@@ -77,11 +78,11 @@ set(CPACK_DEBIAN_PACKAGE_SECTION utils)
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 # The platform plugins (X11, Wayland) are their own package on Debian and Ubuntu; without them the window cannot open
 set(CPACK_DEBIAN_PACKAGE_DEPENDS "qt6-qpa-plugins")
-set(CPACK_DEBIAN_FILE_NAME "${CPACK_PACKAGE_NAME}_${PROJECT_VERSION}_amd64.deb")
+set(CPACK_DEBIAN_FILE_NAME "${CPACK_PACKAGE_NAME}-${PROJECT_VERSION}-amd64.deb")
 set(CPACK_RPM_PACKAGE_LICENSE "AGPL-3.0-or-later")
 set(CPACK_RPM_PACKAGE_GROUP "Applications/Productivity")
 set(CPACK_RPM_PACKAGE_AUTOREQ ON)
-set(CPACK_RPM_FILE_NAME "${CPACK_PACKAGE_NAME}_${PROJECT_VERSION}_x86_64.rpm")
+set(CPACK_RPM_FILE_NAME "${CPACK_PACKAGE_NAME}-${PROJECT_VERSION}-x86_64.rpm")
 # The folders every system already owns are not claimed by the package
 set(CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION /usr/share/applications /usr/share/icons /usr/share/icons/hicolor
     /usr/share/icons/hicolor/scalable /usr/share/icons/hicolor/scalable/apps /usr/share/metainfo /usr/share/doc)
