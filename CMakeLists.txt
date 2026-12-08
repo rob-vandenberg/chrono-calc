@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.25)
-project(chrono-calc VERSION 1.1.20 LANGUAGES CXX)
+project(chrono-calc VERSION 1.1.21 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.1.20
+# CMakeLists.txt 1.1.21
 
 # --- Version history ----------------------------------------------------
+# v1.1.21: Releases 1.1.20 and 1.1.21 in the AppStream file
 # v1.1.20: The application icon is art/chrono-calc.svg (G-51), for the window, the About box and the packages
 # v1.1.19: Releases 1.1.18 and 1.1.19 in the AppStream file
 # v1.1.18: The package file names with hyphens (chrono-calc-<version>-amd64.deb, -x86_64.rpm)
