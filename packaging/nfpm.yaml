@@ -4,9 +4,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# nfpm.yaml 0.0.1
+# nfpm.yaml 1.1.20
 #
 # --- Version history ----------------------------------------------------
+# v1.1.20: The application icon is art/chrono-calc.svg (G-51), for the window, the About box and the packages
 # v0.0.1: Initial: Chrono IP Scanner's (0.0.17) for Chrono Calc: its own files; no network or print libraries, no tools
 #
 # The .deb and the .rpm of Chrono Calc, made by build.sh from the program folder the builder image made.
@@ -36,7 +37,7 @@ contents:
     type: symlink
   - src: packaging/chrono-calc.desktop
     dst: /usr/share/applications/chrono-calc.desktop
-  - src: packaging/chrono-calc.svg
+  - src: art/chrono-calc.svg
     dst: /usr/share/icons/hicolor/scalable/apps/chrono-calc.svg
   - src: packaging/io.github.rob_vandenberg.chrono_calc.metainfo.xml
     dst: /usr/share/metainfo/io.github.rob_vandenberg.chrono_calc.metainfo.xml

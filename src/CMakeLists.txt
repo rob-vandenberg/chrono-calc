@@ -1,7 +1,8 @@
 # --- Version ------------------------------------------------------------
-# src/CMakeLists.txt 0.9.14
+# src/CMakeLists.txt 1.1.20
 
 # --- Version history ----------------------------------------------------
+# v1.1.20: The application icon is art/chrono-calc.svg (G-51), for the window, the About box and the packages
 # v0.9.14: ui/aboutbox (Help > About Chrono Calc), ui/programicon (the icon, drawn with QtSvg from packaging/chrono-calc.svg,
 #          built into the program)
 # v0.8.13: core/unitconversion (the units), core/unitconverter (the panel), ui/sidepanels (the panels beside the calculator);
@@ -33,9 +34,9 @@ add_library(chrono_calc_ui STATIC ui/mainwindow.cpp ui/mainwindow.h ui/calcbutto
     ui/aboutbox.cpp ui/aboutbox.h ui/programicon.cpp ui/programicon.h)
 set_target_properties(chrono_calc_ui PROPERTIES AUTOMOC ON)
 target_link_libraries(chrono_calc_ui PUBLIC chrono_calc_core Qt6::Widgets Qt6::Svg)
-# The program's icon, the same file the packages install, built into the program
-qt_add_resources(chrono_calc_ui "programicon" PREFIX "/" BASE "${PROJECT_SOURCE_DIR}/packaging"
-    FILES "${PROJECT_SOURCE_DIR}/packaging/chrono-calc.svg")
+# The program's icon, art/chrono-calc.svg (G-51), the same file the packages install, built into the program
+qt_add_resources(chrono_calc_ui "programicon" PREFIX "/" BASE "${PROJECT_SOURCE_DIR}/art"
+    FILES "${PROJECT_SOURCE_DIR}/art/chrono-calc.svg")
 # The keyboard layouts of Linux (ui/keyboardlayouts): XKB, and the X11 and Wayland connections that give them
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(CHRONO_CALC_KEYBOARD REQUIRED IMPORTED_TARGET xkbcommon xcb wayland-client)

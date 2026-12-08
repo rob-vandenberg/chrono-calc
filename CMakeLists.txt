@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.25)
-project(chrono-calc VERSION 1.1.19 LANGUAGES CXX)
+project(chrono-calc VERSION 1.1.20 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.1.19
+# CMakeLists.txt 1.1.20
 
 # --- Version history ----------------------------------------------------
+# v1.1.20: The application icon is art/chrono-calc.svg (G-51), for the window, the About box and the packages
 # v1.1.19: Releases 1.1.18 and 1.1.19 in the AppStream file
 # v1.1.18: The package file names with hyphens (chrono-calc-<version>-amd64.deb, -x86_64.rpm)
 # v1.0.17: Brackets in the Standard view (D-029)
@@ -59,7 +60,7 @@ add_subdirectory(tests)
 include(GNUInstallDirs)
 install(TARGETS chrono-calc RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES packaging/chrono-calc.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES packaging/chrono-calc.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES art/chrono-calc.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 install(FILES packaging/io.github.rob_vandenberg.chrono_calc.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DOCDIR})
 install(FILES third_party/calculator/LICENSE DESTINATION ${CMAKE_INSTALL_DOCDIR}/third_party/calculator)
